@@ -35,7 +35,7 @@ Skill 本身无需安装 Python 依赖或运行初始化脚本。Agent 需要能
 ### 2. 开始一个科研任务
 
 ```text
-使用 research-workflow，阅读 related_work/Geo2Vec/ 中的论文资料，
+使用 research-workflow，阅读 related_work/<论文名>/ 中的论文资料，
 梳理论文实验并制定复现计划，先不要运行实验。
 ```
 
