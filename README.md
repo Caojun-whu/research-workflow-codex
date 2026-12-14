@@ -1,53 +1,119 @@
-# research-workflow-codex
+<h1 align="center">Research Workflow</h1>
 
-面向服务器端 Codex 的轻量科研协作 Skill，用于利用已有论文资料开展 Baseline 复现、研究假设探索与实验，并维护可跨会话续接的研究进度。
+<p align="center"><strong>From papers to evidence.</strong></p>
 
-## 安装
+<p align="center">A lightweight research skill for baseline reproduction, hypothesis-driven experiments, and continuous research collaboration.</p>
 
-将本仓库放入科研项目的 `.agents/skills/research-workflow/`，确保包含 `SKILL.md` 和 `references/records.md`。不需要运行初始化脚本。
+<p align="center">
+  <strong>English</strong> · <a href="README.zh-CN.md">简体中文</a>
+</p>
 
-## 使用方式
+<p align="center">
+  <a href="#quick-start">Quick Start</a> · <a href="#research-workflow">Workflow</a> · <a href="#project-structure">Project Structure</a> · <a href="SKILL.md">Skill</a> · <a href="references/records.md">Record Examples</a>
+</p>
 
-将论文、精读笔记、参考代码等资料放入 `related_work/<论文名>/`。首次进入尚未初始化的项目时，Codex 会建立以下基础结构：
+---
+
+## Quick Start
+
+### 1. Ask your AI to install
+
+Open your research project with a file-capable AI agent that supports skills. Paste the following prompt:
+
+```text
+Install the research-workflow skill from:
+https://github.com/Caojun-whu/research-workflow-codex
+
+Use the skill location supported by your environment for this project.
+Preserve SKILL.md and references/records.md, verify the installation,
+and tell me how to invoke the skill.
+Do not initialize the project or start experiments yet.
+```
+
+The skill itself requires no Python dependencies or initialization scripts. Your agent needs access to the repository and your research workspace; experimental environments are prepared separately.
+
+### 2. Start with a research task
+
+```text
+Use research-workflow to examine the paper in related_work/Geo2Vec/,
+identify its experiments, and propose a reproduction plan.
+Do not run experiments yet.
+```
+
+Once you approve a plan, the agent can proceed within the agreed scope and resource budget.
+
+## Research Workflow
+
+```mermaid
+flowchart LR
+    A["Research question<br/>and existing evidence"] --> B["Plan"]
+    B --> C{"User approval"}
+    C -->|Approved| D["Execute"]
+    D --> E["Analyze results"]
+    E -. Refine .-> A
+```
+
+| **Baseline reproduction** | **Hypothesis-driven research** |
+| :--- | :--- |
+| Review the paper's experiments and available data, set reproduction criteria, and compare actual results with reported values. | Develop testable hypotheses, design controlled experiments, and use the evidence to decide what to try next. |
+| **Scientific visualization** | **Continuous collaboration** |
+| Use meaningful, publication-quality figures where appropriate to communicate results and investigate discrepancies. | Preserve experimental evidence, research decisions, approved resource limits, and next steps across sessions. |
+
+The workflow is task-driven, not a mandatory sequence. Ask for a plan, an analysis, an experiment, or a handoff independently.
+
+## Project Structure
 
 ```text
 project/
-├── related_work/   # 论文及参考资料
-├── dataset/        # 复现及自研实验共用的数据
-├── reproduction/   # Baseline 复现代码和报告
-├── experiment/     # 自研实验代码和结果
-├── AGENTS.md       # 项目目标、环境及约束
-└── handoff.md      # 研究进度与下一步
+├── related_work/                # Papers and original reference materials
+│   └── <paper>/
+├── dataset/                     # Shared research data
+├── reproduction/                # Baseline reproduction
+│   └── <method>/
+│       ├── scripts/
+│       ├── runs/
+│       ├── checkpoints/
+│       ├── figures/
+│       ├── reproduction-plan.md
+│       └── report.md
+├── experiment/                  # Original research and experiments
+│   ├── scripts/
+│   ├── runs/
+│   ├── checkpoints/
+│   ├── figures/
+│   ├── evaluation.md
+│   └── results.md
+├── AGENTS.md                    # Project goals, environment, constraints
+├── brainstorm.md                # Hypotheses and research ideas (as needed)
+└── handoff.md                   # Progress, evidence, and next steps
 ```
 
-已有项目直接读取现有记录并续接，不重复初始化。复现计划、评估协议和实验报告等文件根据任务需要创建。
+The four top-level work directories, `AGENTS.md`, and `handoff.md` are initialized for a new project. Other directories and records are created as needed. Existing projects are resumed without reinitialization.
 
-研究数据统一存放在 `dataset/`；首次使用数据、数据变化或发现问题时检查并整理，核验完成后再清理可安全删除的重复文件。论文、笔记和参考代码等原始资料保持只读。
+All research data lives in `dataset/`. Original papers, notes, and reference code remain read-only; experiments use working copies. Scripts and artifacts are organized in their respective work directories.
 
-Baseline 复现先明确目标、完成标准、停止条件和资源范围，再在 `reproduction/<方法名>/` 中开展工作。复现不默认要求达到原论文指标；结束时记录真实结果、差异、可用性及局限。自研实验在 `experiment/` 中开展，保留关键配置、运行证据与结果解释。
+## Example Prompts
 
-## 使用示例
+| Goal | Ask your AI |
+| :--- | :--- |
+| Reproduce a baseline | I approve the reproduction plan. Execute it within the agreed scope and report actual results. |
+| Explore an idea | Examine existing evidence, identify limitations, and propose testable research hypotheses. |
+| Design an experiment | Design a controlled experiment for the current hypothesis, including evaluation and resource requirements. |
+| Analyze results | Compare the results with the baseline, create suitable scientific figures, and assess whether the evidence supports the hypothesis. |
+| Resume research | Read `handoff.md`, check ongoing experiments, and continue the next authorized task. |
 
-```text
-使用 $research-workflow。基于 related_work/Geo2Vec/ 制定复现计划，先不要运行。
-```
+## Research Principles
 
-```text
-使用 $research-workflow。按已确认的计划和资源范围执行复现，记录实际结果。
-```
+- **Purpose before process.** Work on the research question, not a rigid checklist. Reproduction scope and success criteria depend on the research goal.
+- **Evidence before claims.** Keep negative results and uncertainty; do not treat a single improvement as conclusive proof.
+- **Reuse before complexity.** Reuse existing data, code, configurations, and logs. Create files and tests only when useful.
+- **Autonomy within boundaries.** Formal experiments require prior user approval. Continue within the approved scope without unnecessary interruptions.
 
-```text
-使用 $research-workflow。读取当前项目的交接记录，继续下一步工作。
-```
+## Documentation
 
-## 文件说明
+- [SKILL.md](SKILL.md) — workflow, project conventions, and execution boundaries.
+- [Record examples](references/records.md) — optional reference formats for plans, reports, hypotheses, runs, evaluations, results, and handoffs.
 
-| 文件 | 用途 |
-|---|---|
-| [SKILL.md](SKILL.md) | 工作约定、数据管理、复现与实验执行边界 |
-| [references/records.md](references/records.md) | 按需参考的科研记录示例 |
-| [LICENSE](LICENSE) | Apache License 2.0 |
+## License & Acknowledgments
 
-## 许可与致谢
-
-本项目改编自 [skJack/research-workflow](https://github.com/skJack/research-workflow)，遵循 Apache License 2.0。
+Adapted from [skJack/research-workflow](https://github.com/skJack/research-workflow). Licensed under the [Apache License 2.0](LICENSE).
