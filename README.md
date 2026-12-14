@@ -35,7 +35,7 @@ The skill itself requires no Python dependencies or initialization scripts. Your
 ### 2. Start with a research task
 
 ```text
-Use research-workflow to examine the paper in related_work/Geo2Vec/,
+Use research-workflow to examine the paper in related_work/<paper>/,
 identify its experiments, and propose a reproduction plan.
 Do not run experiments yet.
 ```
