@@ -76,13 +76,15 @@ project/
 │       ├── figures/
 │       ├── reproduction-plan.md
 │       └── report.md
-├── experiment/                  # Original research and experiments
-│   ├── scripts/
-│   ├── runs/
-│   ├── checkpoints/
-│   ├── figures/
-│   ├── evaluation.md
-│   └── results.md
+├── experiment/                  # Original research by topic
+│   ├── scripts/                 # Scripts shared across topics (optional)
+│   └── <topic>/
+│       ├── scripts/
+│       ├── runs/
+│       ├── checkpoints/
+│       ├── figures/
+│       ├── evaluation.md
+│       └── results.md
 ├── AGENTS.md                    # Project goals, environment, constraints
 ├── brainstorm.md                # Hypotheses and research ideas (as needed)
 └── handoff.md                   # Progress, evidence, and next steps
