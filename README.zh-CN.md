@@ -75,13 +75,15 @@ project/
 │       ├── figures/
 │       ├── reproduction-plan.md
 │       └── report.md
-├── experiment/                  # 自研方法与实验
-│   ├── scripts/
-│   ├── runs/
-│   ├── checkpoints/
-│   ├── figures/
-│   ├── evaluation.md
-│   └── results.md
+├── experiment/                  # 按研究主题组织自研实验
+│   ├── scripts/                 # 跨主题共用脚本（按需）
+│   └── <研究主题>/
+│       ├── scripts/
+│       ├── runs/
+│       ├── checkpoints/
+│       ├── figures/
+│       ├── evaluation.md
+│       └── results.md
 ├── AGENTS.md                    # 项目目标、环境与约束
 ├── brainstorm.md                # 研究假设与思考（按需）
 └── handoff.md                   # 进度、证据与下一步
